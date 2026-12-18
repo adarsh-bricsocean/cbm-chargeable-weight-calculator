@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbm-chargeable-weight-calculator"
+version = "0.1.0"
+description = "Compute CBM, volumetric weight and chargeable weight for air, sea LCL and courier freight."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Adarsh Tiwari", email = "adarsh@bricsocean.com" }]
+keywords = ["logistics", "cbm", "volumetric-weight", "chargeable-weight", "freight"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business",
+]
+
+[project.scripts]
+cbm-calc = "cbm_chargeable_weight.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
